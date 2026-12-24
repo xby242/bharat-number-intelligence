@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Privacy-first Indian phone number validation and public-source safety checks.">
+<title>Bharat Number Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--line:#293653;--text:#edf3ff;--muted:#9aabc7;--blue:#7db5ff;--green:#78dfb0;--amber:#f4c777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3155 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:42px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:54px}.brand{font-weight:750;letter-spacing:.02em}.tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--green);font-size:12px}
+.hero{max-width:760px;margin-bottom:28px}.eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:750}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}.hero p{color:var(--muted);font-size:17px;max-width:680px}
+.panel{background:linear-gradient(145deg,rgba(24,35,59,.96),rgba(18,26,45,.96));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 22px 70px #0003}
+.search{display:flex;gap:12px;margin-top:20px}.search input{min-width:0;flex:1;background:#0b1325;border:1px solid #344565;border-radius:12px;padding:16px;color:var(--text);font-size:18px;outline:none}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #7db5ff22}
+button{border:0;border-radius:12px;padding:0 22px;background:var(--blue);color:#071326;font-weight:800;font-size:14px;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#253653;color:var(--text);padding:10px 14px}
+.hint,.muted{color:var(--muted);font-size:13px}.result{display:none;margin-top:18px}.result.show{display:block}.status{padding:12px 14px;border-radius:12px;background:#173a35;color:var(--green);margin-bottom:16px}.status.bad{background:#442b2b;color:#ffb4a9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:#0c1528;border:1px solid var(--line);border-radius:13px;padding:15px}.metric small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;margin-top:5px;font-size:17px;overflow-wrap:anywhere}
+.section{margin-top:30px}.section h2{font-size:19px;margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.resource{display:block;text-decoration:none;color:var(--text);background:#101a2d;border:1px solid var(--line);border-radius:14px;padding:16px;transition:.15s}.resource:hover{border-color:var(--blue);transform:translateY(-2px)}.resource b{display:block;margin-bottom:5px}.resource span{font-size:13px;color:var(--muted)}
+.notice{border-left:3px solid var(--amber);padding:12px 15px;background:#2c281d;border-radius:0 10px 10px 0;color:#e9d7b2;font-size:13px;margin-top:18px}
+footer{margin-top:45px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.search{flex-direction:column}.search button{padding:15px}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{margin-bottom:35px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">BNI <span style="color:var(--blue)">/</span> Bharat Number Intelligence</div><div class="tag">PRIVACY-FIRST · OPEN SOURCE</div></div>
+  <section class="hero">
+    <div class="eyebrow">Indian phone number toolkit</div>
+    <h1>Know the number.<br><span style="color:var(--blue)">Respect the person.</span></h1>
+    <p>Validate an Indian phone number, understand what numbering metadata can establish, and reach official channels for spam and fraud reporting. Analysis happens in your browser.</p>
+  </section>
+  <section class="panel">
+    <b>Number check</b>
+    <p class="muted">Enter a number with or without the +91 country code. The number is not sent to a lookup server.</p>
+    <form class="search" id="checkForm">
+      <input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+91 98765 43210" aria-label="Indian phone number" required>
+      <button type="submit">Analyze number</button>
+    </form>
+    <div class="hint" style="margin-top:10px">Use a number you own or are authorized to assess.</div>
+    <div class="result" id="result" aria-live="polite">
+      <div class="status" id="status"></div>
+      <div class="grid" id="metrics"></div>
+      <div class="notice">A valid numbering pattern does not prove that a number is active, identify its subscriber, or establish who controls an account. Mobile number portability also means prefix-based carrier guesses can be wrong.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="secondary" id="exportBtn" type="button">Export JSON report</button>
+        <button class="secondary" id="clearBtn" type="button">Clear number</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Official Indian reporting resources</h2>
+    <div class="cards">
+      <a class="resource" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener"><b>Sanchar Saathi</b><span>Government portal for telecom-subscriber safety services.</span></a>
+      <a class="resource" href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener"><b>Chakshu</b><span>Report suspected fraud communications received through calls, SMS or messaging apps.</span></a>
+      <a class="resource" href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener"><b>National Cyber Crime Portal</b><span>Report cybercrime and online financial fraud.</span></a>
+      <a class="resource" href="https://www.trai.gov.in/consumer-info/telecom/unsolicited-commercial-communications" target="_blank" rel="noopener"><b>TRAI UCC guidance</b><span>Information about unsolicited commercial communications and complaint routes.</span></a>
+      <a class="resource" href="https://www.npci.org.in/what-we-do/upi/dispute-redressal-mechanism" target="_blank" rel="noopener"><b>NPCI dispute guidance</b><span>Guidance for UPI-related complaints and dispute escalation.</span></a>
+      <a class="resource" href="https://github.com/google/libphonenumber" target="_blank" rel="noopener"><b>libphonenumber</b><span>Open-source number parsing, formatting and numbering-plan validation.</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What this tool deliberately does not do</h2>
+    <div class="panel">
+      <p style="margin-top:0">BNI does not reveal private subscriber names, home addresses, identity documents, live location, call records, account registrations, or hidden social-media accounts. It does not scrape breached databases, evade login controls, or query unauthorized telecom/KYC systems.</p>
+      <p class="muted" style="margin-bottom:0">For a business number, verify ownership through the business's own website or a profile the business has published. For a person's social profile, use the profile's own consent-based contact or verification process.</p>
+    </div>
+  </section>
+  <footer>Open-source starter · Client-side validation · No analytics · No phone-number storage<br>Metadata library: Google libphonenumber via libphonenumber-js. Number validity is not subscriber verification.</footer>
+</main>
+<script src="https://unpkg.com/libphonenumber-js/bundle/libphonenumber-max.js"></script>
+<script>
+const form=document.getElementById('checkForm'), input=document.getElementById('phone'), result=document.getElementById('result');
+let latest=null;
+function metric(label,value){return `<div class="metric"><small>${label}</small><strong>${value}</strong></div>`}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const raw=input.value.trim();
+ const box=document.getElementById('status'), metrics=document.getElementById('metrics');
+ result.classList.add('show');
+ if(!window.libphonenumber){
+   box.className='status bad';box.textContent='Validation library did not load. Check your internet connection and reload.';metrics.innerHTML='';latest=null;return;
+ }
+ try{
+   const parsed=window.libphonenumber.parsePhoneNumber(raw,'IN');
+   const valid=parsed.isValid() && parsed.country==='IN';
+   latest={input:raw,country:parsed.country||'Unknown',e164:parsed.number,international:parsed.formatInternational(),national:parsed.formatNational(),possible:parsed.isPossible(),valid,numberType:parsed.getType()||'Not classified',checkedAt:new Date().toISOString(),scope:'Numbering-plan metadata only; not subscriber identity or reachability.'};
+   box.className='status'+(valid?'':' bad');
+   box.textContent=valid?'Number matches a valid Indian numbering pattern.':'Number does not match a valid Indian numbering pattern.';
+   metrics.innerHTML=
+     metric('Country',latest.country)+metric('E.164 format',latest.e164)+
+     metric('National format',latest.national)+metric('Possible length',latest.possible?'Yes':'No')+
+     metric('Valid pattern',latest.valid?'Yes':'No')+metric('Number type',latest.numberType);
+ }catch(err){
+   latest=null;box.className='status bad';box.textContent='Could not parse this number. Check the digits and country code.';metrics.innerHTML='';
+ }
+});
+document.getElementById('exportBtn').addEventListener('click',()=>{
+ if(!latest)return;
+ const blob=new Blob([JSON.stringify(latest,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bni-number-report.json';a.click();URL.revokeObjectURL(url);
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{input.value='';result.classList.remove('show');latest=null;input.focus()});
+</script>
+</body>
+</html>
